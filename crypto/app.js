@@ -11,7 +11,9 @@
   let fileWorker, downloadUrl, readyName;
   function resetFileResult() {
     readyName = null;
-    $('decryptFile').textContent = '解密文件';
+    $('batchErrors').hidden = true;
+    $('batchDetails').textContent = '';
+    $('decryptFile').textContent = $('fileKind').value === 'folder' ? '选择输出目录并解密' : '解密文件';
     fileWorker?.terminate();
     fileWorker = null;
     $('decryptFile').disabled = false;
@@ -24,7 +26,7 @@
   const canStream = window.isSecureContext && typeof window.showSaveFilePicker === 'function';
   function lockLarge(locked) {
     busy = locked;
-    document.querySelectorAll('[data-mode], #cryptFile, #cryptPassword, #cryptSalt, #decryptFile').forEach(el => el.disabled = locked);
+    document.querySelectorAll('[data-mode], #fileKind, #cryptFolder, #cryptFile, #cryptPassword, #cryptSalt, #decryptFile').forEach(el => el.disabled = locked);
     $('largeFile').disabled = locked || !canStream;
   }
   $('largeFile').disabled = !canStream;
@@ -33,7 +35,37 @@
     $('fileLimit').textContent = $('largeFile').checked ? '大文件模式：分块写入新文件。' : '普通模式：上限 32 MiB。';
   };
   if (!canStream) $('fileLimit').textContent = '普通模式：上限 32 MiB。大文件模式需要支持本地保存的浏览器，例如桌面 Chrome 或 Edge（HTTPS 或 localhost）。';
+  const ordinaryHint = () => canStream ? ($('largeFile').checked ? '大文件模式：分块写入新文件。' : '普通模式：上限 32 MiB。') : '普通模式：上限 32 MiB。大文件模式需要桌面 Chrome 或 Edge。';
+  function updateKind() {
+    const folder = $('fileKind').value === 'folder';
+    $('singleInput').hidden = $('largeOption').hidden = folder;
+    $('folderInput').hidden = !folder;
+    $('fileLimit').textContent = folder ? (typeof window.showDirectoryPicker === 'function' ? `已选 ${$('cryptFolder').files.length} 个文件` : '目录保存需要桌面 Chrome 或 Edge（HTTPS 或 localhost）。') : ordinaryHint();
+    resetFileResult();
+  }
+  $('fileKind').onchange = $('cryptFolder').onchange = updateKind;
+  async function decryptFolder() {
+    const files = Array.from($('cryptFolder').files);
+    const password = $('cryptPassword').value, salt = $('cryptSalt').value;
+    if (!window.showDirectoryPicker) return say('当前浏览器不支持保存目录。', true);
+    if (!files.length || !password) return say('请选择非空目录并输入主密码。', true);
+    if ([password, salt].some(s => s.startsWith('__Obfuscated__'))) return say('请输入原始值，不是配置掩码。', true);
+    resetFileResult();
+    lockLarge(true);
+    try {
+      const destination = await window.showDirectoryPicker({mode:'readwrite', id:'openlist-output'});
+      const batch = await decryptOpenListFolder(files, destination, password, salt, say);
+      say(`已保存 ${batch.saved} 个，失败 ${batch.failed} 个。输出目录：${batch.folderName}`, batch.failed > 0);
+      if (batch.errors.length) {
+        $('batchDetails').textContent = batch.errors.join('\n');
+        $('batchErrors').hidden = false;
+      }
+    } catch (err) {
+      say(err.name === 'AbortError' ? '已取消。' : err.message || '目录解密失败。', err.name !== 'AbortError');
+    } finally { lockLarge(false); }
+  }
   async function decryptFile() {
+    if ($('fileKind').value === 'folder') return decryptFolder();
     const suggestedName = readyName;
     resetFileResult();
     const file = $('cryptFile').files[0];
@@ -100,6 +132,8 @@
     resetFileResult();
     if (mode === 'openlist') {
       $('cryptPassword').value = $('cryptSalt').value = $('cryptFile').value = '';
+      $('cryptFolder').value = '';
+      updateKind();
     }
     mode = next;
     $('filePanel').hidden = mode !== 'openlist';

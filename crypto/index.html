@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>编码与加密 · Toolbox</title>
+<title>编码与加密 · Crypto Studio</title>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../text/text.css">
 <link rel="stylesheet" href="crypto.css">
 <script defer src="../home.js"></script>
 <script defer src="codec.js"></script>
 <script defer src="rsa.js"></script>
+<script defer src="openlist-folder.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
 <header class="site-header"><div class="wrap header-inner">
-<a href="../" class="brand"><span class="brand-mark" aria-hidden="true">{ }</span><span class="brand-text"><strong>Toolbox</strong><em>编码与加密</em></span></a>
+<a href="../" class="brand"><span class="brand-mark" aria-hidden="true">{ }</span><span class="brand-text"><strong>Crypto Studio</strong><em>编码与加密</em></span></a>
 <nav class="header-nav"><a class="nav-link cross-link" href="../">全部工具</a><button id="themeToggle" class="icon-btn" type="button" aria-label="切换主题" title="切换主题">◐</button></nav>
 </div></header>
 <main class="wrap studio">
@@ -40,12 +41,15 @@
 <div class="actions"><button class="btn" id="rsaGenerate">生成 3072 位密钥对</button></div>
 </section>
 <section id="filePanel" hidden aria-label="OpenList Crypt 文件解密">
-<label>加密文件<input id="cryptFile" type="file"></label>
-<label style="display:flex;align-items:center;gap:8px"><input id="largeFile" type="checkbox" aria-describedby="fileLimit">大文件模式</label>
+<label>输入类型<select id="fileKind" class="select"><option value="file">单一文件</option><option value="folder">目录（含子目录）</option></select></label>
+<label id="singleInput">加密文件<input id="cryptFile" type="file"></label>
+<label id="folderInput" hidden>选择加密目录<input id="cryptFolder" type="file" webkitdirectory multiple></label>
+<label id="largeOption" style="display:flex;align-items:center;gap:8px"><input id="largeFile" type="checkbox" aria-describedby="fileLimit">大文件模式</label>
 <small id="fileLimit">普通模式：上限 32 MiB。</small>
 <label>原主密码<input class="text-input" type="password" id="cryptPassword" autocomplete="off"></label>
 <label>原盐值（未设置时留空）<input class="text-input" type="password" id="cryptSalt" autocomplete="off"></label>
 <div class="actions"><button class="btn btn-primary" id="decryptFile">解密文件</button><a class="btn btn-primary" id="saveFile" hidden download="decrypted.bin">下载结果</a></div>
+<details id="batchErrors" hidden><summary>未完成的文件</summary><pre id="batchDetails"></pre></details>
 </section>
 <div class="text-panels" id="textPanels">
 <section class="text-pane"><div class="pane-heading"><label for="source">输入</label></div><textarea class="text-area" id="source" spellcheck="false" autocomplete="off"></textarea>
