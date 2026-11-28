@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UUID 生成器 · UUID Studio</title>
+<meta name="description" content="免费在线 UUID 生成器：使用浏览器 Web Crypto 批量生成 UUID v4（随机）与 v7（时间排序），支持大小写、连字符、花括号与 URN 格式，一键复制或下载，本地生成不上传。">
+<meta name="keywords" content="UUID生成器,UUID v4,UUID v7,GUID,在线UUID,唯一标识符,随机UUID">
+<meta name="theme-color" content="#0f172a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UUID 生成器 · UUID Studio">
+<meta property="og:description" content="批量生成 UUID v4 / v7，支持格式切换、一键复制与下载，浏览器本地完成。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23b45309'/%3E%3Cpath d='M26 14 22 50M42 14l-4 36M14 26h38M12 40h38' stroke='%23fff' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="uuid.css">
+<script>
+  (function () {
+    try {
+      var theme = localStorage.getItem('cronstudio.theme');
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    } catch (e) { /* ignore */ }
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "UUID Studio",
+  "alternateName": "在线 UUID 生成器",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and Web Crypto",
+  "description": "使用浏览器加密安全随机数批量生成 UUID v4 与 UUID v7，支持格式切换、复制和下载。",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" }
+}
+</script>
+</head>
+<body data-mode="uuid">
+<a class="skip-link" href="#uuid-generator">跳到 UUID 生成器</a>
+<noscript>
+  <div class="noscript">UUID Studio 需要启用 JavaScript 才能生成 UUID。</div>
+</noscript>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M10 4 8 20M16 4l-2 16M5 9h15M4 15h15"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>UUID Studio</strong>
+        <em>UUID 生成器</em>
+      </span>
+    </a>
+
+    <nav class="header-nav" aria-label="页面导航">
+      <a class="nav-link" href="#uuid-guide">UUID 说明</a>
+      <a class="nav-link cross-link" href="../">全部工具</a>
+      <a class="nav-link" id="githubLink" hidden target="_blank" rel="noopener">
+        GitHub
+        <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色 / 浅色主题" title="切换主题">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div id="uuidView">
+
+    <section class="hero wrap">
+      <p class="eyebrow"><span class="dot"></span> 本地生成 · v4 / v7 · Web Crypto</p>
+      <h1>UUID 生成器</h1>
+      <p class="lede">批量生成符合 RFC 4122 的 UUID，支持 v4 随机与 v7 时间排序，自定义大小写、连字符和输出格式。</p>
+    </section>
+
+    <div class="wrap layout">
+      <section class="card panel uuid-panel" id="uuid-generator" aria-label="UUID 生成器">
+        <div class="uuid-output">
+          <div class="uuid-output-head">
+            <div class="uuid-output-title">
+              <span>生成结果 <span class="uuid-count" id="uuidCount">0 个</span></span>
+              <small id="uuidMeta">v4 · 小写 · 带连字符</small>
+            </div>
+            <div class="uuid-output-actions">
+              <button type="button" class="uuid-tool-btn" id="uuidCopyAll" aria-label="全部复制 UUID" title="全部复制">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                <span>全部复制</span>
+              </button>
+              <button type="button" class="uuid-tool-btn icon-only" id="uuidDownloadBtn" aria-label="下载 UUID 列表" title="下载 .txt">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+              </button>
+            </div>
+          </div>
+          <ol class="uuid-list is-single" id="uuidList">
+            <li class="uuid-empty">正在生成…</li>
+          </ol>
+        </div>
+
+        <div class="uuid-body">
+          <div class="uuid-field">
+            <div class="uuid-field-head">
+              <span class="uuid-label">UUID 版本</span>
+              <span class="uuid-hint">v4 随机 · v7 时间排序</span>
+            </div>
+            <div class="segmented" role="group" aria-label="UUID 版本">
+              <button type="button" data-version="4" class="is-active" aria-pressed="true">v4 随机</button>
+              <button type="button" data-version="7" aria-pressed="false">v7 时间排序</button>
+            </div>
+            <p class="uuid-desc" id="versionDesc">122 位随机数，适合作为不可猜测的标识符。</p>
+          </div>
+
+          <div class="uuid-field">
+            <div class="uuid-field-head">
+              <span class="uuid-label">生成数量</span>
+              <span class="uuid-hint">最多 100 个</span>
+            </div>
+            <div class="count-chips" role="group" aria-label="生成数量">
+              <button type="button" class="count-chip is-active" data-count="1" aria-pressed="true">1</button>
+              <button type="button" class="count-chip" data-count="5" aria-pressed="false">5</button>
+              <button type="button" class="count-chip" data-count="10" aria-pressed="false">10</button>
+              <button type="button" class="count-chip" data-count="25" aria-pressed="false">25</button>
+              <button type="button" class="count-chip" data-count="100" aria-pressed="false">100</button>
+            </div>
+          </div>
+
+          <fieldset class="format-field">
+            <legend>输出格式</legend>
+            <div class="format-grid">
+              <label class="format-card">
+                <input type="checkbox" id="fmtUpper">
+                <span class="format-card-body"><b>大写</b><code>A-F</code></span>
+              </label>
+              <label class="format-card">
+                <input type="checkbox" id="fmtHyphens" checked>
+                <span class="format-card-body"><b>连字符</b><code>8-4-4-4-12</code></span>
+              </label>
+              <label class="format-card">
+                <input type="checkbox" id="fmtBraces">
+                <span class="format-card-body"><b>花括号</b><code>{ }</code></span>
+              </label>
+              <label class="format-card">
+                <input type="checkbox" id="fmtUrn">
+                <span class="format-card-body"><b>URN 前缀</b><code>urn:uuid:</code></span>
+              </label>
+            </div>
+            <p class="uuid-note">格式选项只改变显示与复制结果，不会重新生成 UUID。</p>
+          </fieldset>
+
+          <div class="uuid-actions">
+            <button type="button" class="btn btn-primary" id="uuidGenerateBtn">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
+              生成 UUID
+            </button>
+            <span class="uuid-actions-note">使用 <code>crypto.getRandomValues</code> 在本机生成</span>
+          </div>
+        </div>
+
+        <p class="sr-only" id="uuidStatus" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="side">
+        <section class="card mini">
+          <h2>v4 还是 v7？</h2>
+          <ul class="version-list">
+            <li>
+              <b>v4</b>
+              <span>完全随机，不包含时间或机器信息。122 位随机数，适合作为不可猜测的标识符。</span>
+            </li>
+            <li>
+              <b>v7</b>
+              <span>前 48 位是毫秒时间戳，剩余部分随机。可按生成时间排序，适合数据库主键。</span>
+            </li>
+            <li>
+              <b>相同点</b>
+              <span>都是 128 位标识符；碰撞概率极低；生成过程完全在本地完成。</span>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card mini">
+          <h2>使用提示</h2>
+          <ul class="tips-list">
+            <li>UUID 是标识符，不是密码或密钥，不应直接当作机密使用。</li>
+            <li>需要不可猜测的令牌时，请使用专门的随机密钥生成器。</li>
+            <li>v7 更适合需要按时间排序的数据库主键。</li>
+            <li>切换输出格式不会改变已生成的 UUID。</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <section class="wrap article-wrap">
+      <article class="card article" id="uuid-guide">
+        <h2>UUID 是什么？</h2>
+        <p>UUID（Universally Unique Identifier）是一个 128 位的标识符，通常写成 36 个字符的十六进制形式，并按 <code>8-4-4-4-12</code> 分成五段：</p>
+        <p><code>xxxxxxxx-xxxx-Mxxx-Nxxx-xxxxxxxxxxxx</code></p>
+        <p>其中 <code>M</code> 表示版本号，<code>N</code> 表示变体（variant）。最常见的两个版本是 <b>v4</b>（完全随机）和 <b>v7</b>（时间戳 + 随机数）。</p>
+
+        <div class="table-scroll">
+          <table class="spec-table">
+            <thead><tr><th>版本</th><th>组成</th><th>适用场景</th></tr></thead>
+            <tbody>
+              <tr><td>v4</td><td>122 位随机数</td><td>通用标识符、文件名、请求 ID</td></tr>
+              <tr><td>v7</td><td>48 位毫秒时间戳 + 随机数</td><td>数据库主键、需要按时间排序的记录</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>v4 和 v7 怎么选？</h3>
+        <p>如果只需要一个不可猜测的唯一 ID，选 v4。如果希望 ID 本身能反映生成顺序、并且对数据库索引更友好，选 v7。两者都不会泄露机器 MAC 地址，也不会依赖中心服务器。</p>
+
+        <h3>UUID 会重复吗？</h3>
+        <p>v4 的随机部分有 122 位，组合数约为 5.3 × 10<sup>36</sup>。即使每秒生成十亿个 UUID，连续生成一百年，发生一次碰撞的概率也极低。实际使用时仍建议数据库字段加唯一约束。</p>
+
+        <p class="callout">UUID 适合做标识符，不适合做密码。需要保存敏感信息时，请使用密码管理器、专用随机密钥和两步验证。</p>
+
+        <h3>常见问题</h3>
+        <details>
+          <summary>UUID 会被上传或保存吗？</summary>
+          <p>不会。所有 UUID 都由浏览器本地生成，页面没有后端接口。格式设置会保存在本地，生成的 UUID 列表只存在于当前页面内存。</p>
+        </details>
+        <details>
+          <summary>为什么没有 v1？</summary>
+          <p>v1 包含时间戳和节点信息（通常来自 MAC 地址），容易泄露设备信息，也不再是大多数新项目的默认选择。本工具提供更常用的 v4 和 v7。</p>
+        </details>
+        <details>
+          <summary>去掉连字符还是合法的 UUID 吗？</summary>
+          <p>是的。连字符只是便于阅读的标准表示法，许多系统和数据库可以接受 32 位无连字符形式。具体以目标系统的要求为准。</p>
+        </details>
+        <details>
+          <summary>可以用 UUID 当 API Key 吗？</summary>
+          <p>不建议。UUID v4 虽然随机性足够，但它被设计为标识符，可能出现在日志、URL 或数据库导出中。API Key 应使用专门的密钥生成方式，并支持轮换和撤销。</p>
+        </details>
+      </article>
+    </section>
+  </div>
+  
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© <span id="year">2026</span> UUID Studio · 纯前端工具，UUID 在浏览器本地生成。</p>
+    <p class="footer-meta"><a href="../">全部工具</a> · Built with vanilla HTML / CSS / JS · <a href="#uuid-generator">回到顶部 ↑</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="uuid.js" defer></script>
+</body>
+</html>

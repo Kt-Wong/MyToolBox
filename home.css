@@ -1,0 +1,227 @@
+/* ============================================================
+   Toolbox 首页
+   ============================================================ */
+
+.home-hero {
+  padding-top: 64px;
+  padding-bottom: 34px;
+}
+
+.home-hero .lede {
+  max-width: 640px;
+}
+
+.home-notes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.home-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 11.5px;
+  box-shadow: var(--shadow-sm);
+}
+
+.home-note::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.tools-section {
+  padding-bottom: 26px;
+}
+
+.tools-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.tools-head h2 {
+  margin: 0;
+  font-size: 19px;
+  letter-spacing: -.02em;
+}
+
+.tools-head > span {
+  font-size: 11.5px;
+  color: var(--muted-2);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tool-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-height: 286px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+
+.tool-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--card-accent);
+  opacity: .9;
+}
+
+.tool-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--card-accent);
+  box-shadow: 0 20px 40px -24px rgba(15, 23, 42, .35), var(--shadow-sm);
+  text-decoration: none;
+}
+
+.tool-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card-soft);
+  color: var(--card-accent);
+}
+
+.tool-icon svg { width: 24px; height: 24px; }
+
+.tool-kicker {
+  margin-top: 3px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--card-accent);
+}
+
+.tool-card h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -.02em;
+}
+
+.tool-card p {
+  flex: 1;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.tool-tags span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.tool-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--card-accent);
+}
+
+.tool-open svg { transition: transform .15s ease; }
+.tool-card:hover .tool-open svg { transform: translateX(3px); }
+
+/* 卡片配色 */
+
+.tool-password {
+  --card-accent: #0f766e;
+  --card-soft: #ecfdf5;
+  --card-border: #99f6e4;
+}
+
+.tool-uuid {
+  --card-accent: #b45309;
+  --card-soft: #fffbeb;
+  --card-border: #fcd34d;
+}
+
+.tool-cron {
+  --card-accent: #4f46e5;
+  --card-soft: #eef0ff;
+  --card-border: #c9cdfb;
+}
+
+html[data-theme="dark"] .tool-password {
+  --card-accent: #5eead4;
+  --card-soft: rgba(45, 212, 191, .12);
+  --card-border: rgba(45, 212, 191, .34);
+}
+
+html[data-theme="dark"] .tool-uuid {
+  --card-accent: #fbbf24;
+  --card-soft: rgba(251, 191, 36, .12);
+  --card-border: rgba(251, 191, 36, .34);
+}
+
+html[data-theme="dark"] .tool-cron {
+  --card-accent: #a5b4fc;
+  --card-soft: rgba(129, 140, 248, .13);
+  --card-border: rgba(129, 140, 248, .34);
+}
+
+@media (max-width: 1000px) {
+  .home-hero { padding-top: 44px; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .tool-card { min-height: 0; }
+}
+
+@media (max-width: 720px) {
+  .home-hero { padding-top: 32px; padding-bottom: 24px; }
+  .home-notes { margin-top: 18px; }
+  .tool-card { padding: 18px; }
+  .tools-head h2 { font-size: 17px; }
+  .tools-head > span { display: none; }
+}
+
+@media (max-width: 520px) {
+  .home-note { font-size: 10.5px; padding: 6px 10px; }
+  .tool-card h2 { font-size: 18px; }
+  .tool-card p { font-size: 12.5px; }
+}
