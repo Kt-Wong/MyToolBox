@@ -36,6 +36,22 @@
     try { localStorage.setItem(key, value); } catch (err) { /* 存储不可用时忽略 */ }
   }
 
+  function currentTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  function initTheme() {
+    const saved = storeGet(STORAGE.theme);
+    document.documentElement.dataset.theme = saved === 'light' || saved === 'dark'
+      ? saved
+      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+    $('themeToggle')?.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      storeSet(STORAGE.theme, next);
+    });
+  }
 
   let toastTimer = 0;
   function toast(message) {
@@ -210,6 +226,7 @@
   }
 
   function init() {
+    initTheme();
     $('year').textContent = String(new Date().getFullYear());
 
     document.querySelectorAll('[data-action]').forEach((button) => {

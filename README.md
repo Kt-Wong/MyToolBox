@@ -98,7 +98,7 @@
 - 页面没有后端接口，生成过程不联网。
 - 密码、UUID 和 Cron 表达式都不会写入 `localStorage`；只有字符 / 格式设置会保存。
 - UUID 是标识符，不是密码或密钥；需要保存敏感信息时请使用密码管理器和两步验证。
-- 首页和全部工具通过 `theme.js` 跟随系统深浅色设置，系统切换时无需刷新。
+- 五个工具共用 `cronstudio.theme` 主题设置。
 
 ## 本地运行
 
@@ -123,7 +123,7 @@ python -m http.server 8123
 
 1. 在 GitHub 新建仓库，例如 `dev-tools`。
 2. 在仓库页面点击 **Add file → Upload files**，按原目录结构上传：
-   - `index.html`、`home.css`、`home.js`、`styles.css`、`theme.js`
+   - `index.html`、`home.css`、`home.js`、`styles.css`
    - `password/` 整个文件夹
    - `uuid/` 整个文件夹
    - `cron/` 整个文件夹

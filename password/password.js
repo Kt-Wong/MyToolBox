@@ -89,6 +89,7 @@
     clearHistory: $('clearHistory'),
     pwStatus: $('pwStatus'),
     toast: $('toast'),
+    themeToggle: $('themeToggle'),
     githubLink: $('githubLink'),
   };
 
@@ -156,6 +157,25 @@
      主题
      ------------------------------------------------------------ */
 
+  function currentTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
+
+  function initTheme() {
+    const saved = storeGet(STORAGE.theme);
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.dataset.theme = saved;
+    } else {
+      document.documentElement.dataset.theme =
+        window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    els.themeToggle?.addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      storeSet(STORAGE.theme, next);
+    });
+  }
 
   /* ------------------------------------------------------------
      安全随机数
@@ -556,6 +576,7 @@
      ------------------------------------------------------------ */
 
   function init() {
+    initTheme();
     $('year').textContent = String(new Date().getFullYear());
 
     loadSettings();
