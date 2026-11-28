@@ -1,0 +1,16 @@
+.studio { padding-top: 24px; padding-bottom: 32px; }
+.studio h1 { font-size: 25px; margin: 0 0 16px; }
+.modes { display: inline-flex; flex-wrap: wrap; max-width: 100%; }
+.studio .editor-note { margin: 12px 0; }
+#rsaSettings .text-area { min-height: 4em; height: 5.5rem; }
+#settings { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+#settings label, #filePanel label { display: grid; gap: 4px; font-size: 13px; }
+#filePanel { display: grid; gap: 14px; max-width: 620px; margin-top: 16px; }
+#filePanel input { max-width: 100%; }
+#filePanel .actions > * { min-width: 88px; }
+.studio [hidden] { display: none !important; }
+.actions { margin-top: 8px; display: flex; gap: 8px; justify-content: flex-end; }
+.actions .btn { min-width: 88px; }
+.studio button:disabled { opacity: .5; cursor: default; }
+#message { font-size: 13px; color: var(--muted); }
+#message.error { color: var(--danger); }

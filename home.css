@@ -66,7 +66,7 @@
 
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -188,6 +188,24 @@
   --card-border: #c9cdfb;
 }
 
+.tool-text {
+  --card-accent: #0369a1;
+  --card-soft: #e0f2fe;
+  --card-border: #7dd3fc;
+}
+
+.tool-crypto {
+  --card-accent: #9d174d;
+  --card-soft: #fdf2f8;
+  --card-border: #fbcfe8;
+}
+
+html[data-theme="dark"] .tool-crypto {
+  --card-accent: #f9a8d4;
+  --card-soft: rgba(244, 114, 182, .13);
+  --card-border: rgba(244, 114, 182, .34);
+}
+
 html[data-theme="dark"] .tool-password {
   --card-accent: #5eead4;
   --card-soft: rgba(45, 212, 191, .12);
@@ -206,15 +224,22 @@ html[data-theme="dark"] .tool-cron {
   --card-border: rgba(129, 140, 248, .34);
 }
 
+html[data-theme="dark"] .tool-text {
+  --card-accent: #7dd3fc;
+  --card-soft: rgba(56, 189, 248, .13);
+  --card-border: rgba(56, 189, 248, .34);
+}
+
 @media (max-width: 1000px) {
   .home-hero { padding-top: 44px; }
-  .tools-grid { grid-template-columns: 1fr; }
+  .tools-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tool-card { min-height: 0; }
 }
 
 @media (max-width: 720px) {
   .home-hero { padding-top: 32px; padding-bottom: 24px; }
   .home-notes { margin-top: 18px; }
+  .tools-grid { grid-template-columns: 1fr; }
   .tool-card { padding: 18px; }
   .tools-head h2 { font-size: 17px; }
   .tools-head > span { display: none; }

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>编码与加密 · Toolbox</title>
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../text/text.css">
+<link rel="stylesheet" href="crypto.css">
+<script defer src="../home.js"></script>
+<script defer src="codec.js"></script>
+<script defer src="rsa.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="wrap header-inner">
+<a href="../" class="brand"><span class="brand-mark" aria-hidden="true">{ }</span><span class="brand-text"><strong>Toolbox</strong><em>编码与加密</em></span></a>
+<nav class="header-nav"><a class="nav-link cross-link" href="../">全部工具</a><button id="themeToggle" class="icon-btn" type="button" aria-label="切换主题" title="切换主题">◐</button></nav>
+</div></header>
+<main class="wrap studio">
+<h1>编码与加密</h1>
+<noscript>请启用 JavaScript 使用此工具。</noscript>
+<div class="segmented modes" role="group" aria-label="处理模式">
+<button type="button" data-mode="base" aria-pressed="true" class="is-active">Base64</button>
+<button type="button" data-mode="aes" aria-pressed="false">AES 对称加密</button>
+<button type="button" data-mode="rsa" aria-pressed="false">RSA 公钥加密</button>
+<button type="button" data-mode="js" aria-pressed="false">JS 混淆</button>
+<button type="button" data-mode="openlist" aria-pressed="false">OpenList 文件</button>
+</div>
+<p class="editor-note" id="note">UTF-8 文本编码，可直接还原，不提供保密性。</p>
+<div id="settings" hidden>
+<label>口令<input id="pass" class="text-input" type="password" autocomplete="off" spellcheck="false"></label>
+<label>加密强度<select id="bits" class="select"><option value="256">AES-GCM 256</option><option value="128">AES-GCM 128</option></select></label>
+</div>
+<section id="rsaSettings" hidden>
+<div class="text-panels">
+<label class="text-pane">公钥（SPKI PEM）<textarea class="text-area" id="rsaPublic" rows="4" autocomplete="off" spellcheck="false"></textarea></label>
+<label class="text-pane">私钥（PKCS#8 PEM）<textarea class="text-area" id="rsaPrivate" rows="4" autocomplete="off" spellcheck="false"></textarea></label>
+</div>
+<div class="actions"><button class="btn" id="rsaGenerate">生成 3072 位密钥对</button></div>
+</section>
+<section id="filePanel" hidden aria-label="OpenList Crypt 文件解密">
+<label>加密文件<input id="cryptFile" type="file"></label>
+<label style="display:flex;align-items:center;gap:8px"><input id="largeFile" type="checkbox" aria-describedby="fileLimit">大文件模式</label>
+<small id="fileLimit">普通模式：上限 32 MiB。</small>
+<label>原主密码<input class="text-input" type="password" id="cryptPassword" autocomplete="off"></label>
+<label>原盐值（未设置时留空）<input class="text-input" type="password" id="cryptSalt" autocomplete="off"></label>
+<div class="actions"><button class="btn btn-primary" id="decryptFile">解密文件</button><a class="btn btn-primary" id="saveFile" hidden download="decrypted.bin">下载结果</a></div>
+</section>
+<div class="text-panels" id="textPanels">
+<section class="text-pane"><div class="pane-heading"><label for="source">输入</label></div><textarea class="text-area" id="source" spellcheck="false" autocomplete="off"></textarea>
+<div class="actions"><button class="btn btn-primary" id="forward">编码</button><button class="btn btn-primary" id="reverse">解码</button></div></section>
+<section class="text-pane"><div class="pane-heading"><label for="result">结果</label></div><textarea class="text-area" id="result" readonly spellcheck="false"></textarea>
+<div class="actions"><button class="btn" id="reuse" disabled>用作输入</button><button class="btn btn-primary" id="copy" disabled>复制结果</button></div></section>
+</div>
+<p role="status" id="message"></p>
+</main>
+</body></html>

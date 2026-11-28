@@ -1,11 +1,13 @@
 # Toolbox · 在线开发工具箱
 
-三个纯静态、免登录、可离线使用的开发小工具。主页负责选择工具，每个工具都是独立页面。
+五个纯静态、免登录、可离线使用的开发小工具。主页负责选择工具，每个工具都是独立页面。
 
 - **主页**：`/`
 - **密码生成器**：`/password/`
 - **UUID 生成器**：`/uuid/`
 - **Cron 表达式生成器**：`/cron/`
+- **文本处理**：`/text/`
+- **编码、加密与压缩**：`/crypto/`
 
 没有框架、没有构建步骤、没有后端，也不需要 `npm install`，上传到 GitHub Pages 即可使用。
 
@@ -13,7 +15,7 @@
 
 ## 主页
 
-主页列出三个工具卡片，并显示每个工具的能力标签。顶部和每个工具页的「全部工具」都会回到这里。
+主页列出五个工具卡片，并显示每个工具的能力标签。顶部和每个工具页的「全部工具」都会回到这里。
 
 旧的 hash 链接会自动跳转：
 
@@ -21,6 +23,8 @@
 - `/#uuid` → `/uuid/`
 - `/#cron` → `/cron/`
 - `/password/#uuid` → `/uuid/`
+- `/#text` → `/text/`
+- `/#crypto` → `/crypto/`
 
 ## 密码生成器（`/password/`）
 
@@ -71,13 +75,30 @@
 - 「日」和「星期」同时被限定（都不是 `*`）时，多数 cron 实现采用「或」关系，本工具的预览也遵循这一行为。
 - 预览在浏览器本地计算，不会创建或执行真实任务。
 
+## 文本处理（`/text/`）
+
+浏览器本地文本工具，支持多行批处理。每次操作以原文为输入；「结果上移」可将结果用于下一轮处理。
+
+- 去除空白支持多选组合：逐行去除左侧 / 右侧空白、移除所有空格与制表符、删除空行
+- 普通文本查找替换（支持将内容替换为空）
+- 为非空行添加或删除指定前缀 / 后缀
+- 增加或减少缩进，可选择空格数量或 Tab
+- 结果可继续编辑、一键复制或下载为 `.txt`
+- 文本只在当前浏览器中处理，不上传、不保存到 `localStorage`
+
+## 编码、加密与压缩（`/crypto/`）
+
+- **Base64 编解码**：将 UTF-8 文本（包括中文和 emoji）编码为 Base64，或将 Base64 解码为文本。Base64 不提供保密性。
+- **AES-GCM 对称加解密**：支持 128 位和 256 位密钥，加密和解密使用同一密钥。Web Crypto 需要安全上下文，请使用 HTTPS 或本机回环地址。
+- **JavaScript 压缩**：使用随站点提供的 Terser 压缩代码、缩短局部标识符。不需要 CDN，也不会将源码发送到服务器。
+
 ## 共同说明
 
 - 随机数来自 `crypto.getRandomValues`，密码使用拒绝采样避免取模偏差。
 - 页面没有后端接口，生成过程不联网。
 - 密码、UUID 和 Cron 表达式都不会写入 `localStorage`；只有字符 / 格式设置会保存。
 - UUID 是标识符，不是密码或密钥；需要保存敏感信息时请使用密码管理器和两步验证。
-- 三个工具共用 `cronstudio.theme` 主题设置。
+- 五个工具共用 `cronstudio.theme` 主题设置。
 
 ## 本地运行
 
@@ -93,6 +114,8 @@ python -m http.server 8123
 - 密码：`http://127.0.0.1:8123/password/`
 - UUID：`http://127.0.0.1:8123/uuid/`
 - Cron：`http://127.0.0.1:8123/cron/`
+- 文本处理：`http://127.0.0.1:8123/text/`
+- 编码、加密与压缩：`http://127.0.0.1:8123/crypto/`
 
 ## 部署到 GitHub Pages
 
@@ -104,6 +127,8 @@ python -m http.server 8123
    - `password/` 整个文件夹
    - `uuid/` 整个文件夹
    - `cron/` 整个文件夹
+   - `text/` 整个文件夹
+   - `crypto/` 整个文件夹（含本地 Terser）
    - `preview.jpg`、`README.md`、`LICENSE`
    - `.nojekyll`（隐藏文件；如果拖拽上传不了，可用 **Add file → Create new file** 新建同名空文件）
 3. 提交到 `main` 分支。
@@ -116,6 +141,8 @@ python -m http.server 8123
    - 密码：`https://<你的用户名>.github.io/<仓库名>/password/`
    - UUID：`https://<你的用户名>.github.io/<仓库名>/uuid/`
    - Cron：`https://<你的用户名>.github.io/<仓库名>/cron/`
+   - 文本处理：`https://<你的用户名>.github.io/<仓库名>/text/`
+   - 编码、加密与压缩：`https://<你的用户名>.github.io/<仓库名>/crypto/`
 
 > 所有工具页都依赖根目录的 `styles.css`，请保持上面的目录结构。
 
@@ -183,6 +210,11 @@ const GITHUB_URL = 'https://github.com/<你的用户名>/<仓库名>';
 │   ├── index.html          # Cron 表达式生成器
 │   ├── app.js
 │   └── preview.jpg
+├── text/
+│   ├── index.html          # 文本处理工具
+│   ├── text.css
+│   └── text.js
+├── crypto/                  # Base64、AES-GCM 与本地 Terser 工具
 ├── .nojekyll
 ├── README.md
 └── LICENSE
@@ -190,7 +222,7 @@ const GITHUB_URL = 'https://github.com/<你的用户名>/<仓库名>';
 
 ## 技术说明
 
-- 原生 HTML / CSS / JavaScript，无第三方依赖。
+- 页面使用原生 HTML / CSS / JavaScript；JavaScript 压缩使用本地 Terser，无需安装依赖或访问 CDN。
 - Cron 解析支持 `*`、数字、`a-b`、`a-b/n`、`*/n` 与逗号组合；不支持 Quartz 的 `L`、`W`、`#`。
 - 密码生成使用 Web Crypto 的 `getRandomValues`，而非 `Math.random`。
 - UUID v4 使用 122 位随机数；UUID v7 使用 48 位毫秒时间戳 + 随机数。

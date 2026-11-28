@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>在线开发工具箱 · Toolbox</title>
-<meta name="description" content="免费在线开发工具箱：密码生成器、UUID 生成器、Cron 表达式生成器。纯前端、免登录、可离线使用，所有数据都在浏览器本地生成。">
-<meta name="keywords" content="在线工具,开发工具,密码生成器,UUID生成器,Cron表达式,定时任务,工具箱">
+<meta name="description" content="免费在线开发工具箱：文本处理、密码生成器、UUID 生成器、Cron 表达式生成器、编码加密与压缩。纯前端、免登录、可离线使用，所有数据都在浏览器本地处理。">
+<meta name="keywords" content="在线工具,开发工具,文本处理,密码生成器,UUID生成器,Cron表达式,定时任务,Base64,AES-GCM,JavaScript压缩,工具箱">
 <meta name="theme-color" content="#0f172a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="在线开发工具箱 · Toolbox">
-<meta property="og:description" content="密码、UUID、Cron 三个常用开发小工具，全部在浏览器本地运行。">
+<meta property="og:description" content="五个本地开发工具：文本处理、密码生成、UUID、Cron，以及 Base64、AES-GCM 与 JavaScript 压缩。">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='4'%3E%3Crect x='14' y='14' width='14' height='14' rx='3'/%3E%3Crect x='36' y='14' width='14' height='14' rx='3'/%3E%3Crect x='14' y='36' width='14' height='14' rx='3'/%3E%3Crect x='36' y='36' width='14' height='14' rx='3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -20,6 +20,8 @@
     if (hash === '#uuid') { window.location.replace('uuid/'); return; }
     if (hash === '#password') { window.location.replace('password/'); return; }
     if (hash === '#cron') { window.location.replace('cron/'); return; }
+    if (hash === '#crypto') { window.location.replace('crypto/'); return; }
+    if (hash === '#text') { window.location.replace('text/'); return; }
   })();
 </script>
 <script>
@@ -38,11 +40,13 @@
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "name": "在线开发工具箱",
-  "description": "密码生成器、UUID 生成器、Cron 表达式生成器。",
+  "description": "文本处理、密码生成器、UUID 生成器、Cron 表达式生成器、编码加密与压缩。",
   "hasPart": [
+    { "@type": "WebApplication", "name": "文本处理", "url": "text/" },
     { "@type": "WebApplication", "name": "密码生成器", "url": "password/" },
     { "@type": "WebApplication", "name": "UUID 生成器", "url": "uuid/" },
-    { "@type": "WebApplication", "name": "Cron 表达式生成器", "url": "cron/" }
+    { "@type": "WebApplication", "name": "Cron 表达式生成器", "url": "cron/" },
+    { "@type": "WebApplication", "name": "编码、加密与压缩", "url": "crypto/" }
   ]
 }
 </script>
@@ -86,7 +90,7 @@
   <section class="hero wrap home-hero">
     <p class="eyebrow"><span class="dot"></span> 纯前端 · 免登录 · 可离线</p>
     <h1>在线开发工具箱</h1>
-    <p class="lede">密码、UUID、Cron 三个常用小工具。没有后端，不上传数据，打开就能用。</p>
+    <p class="lede">常用小工具。没有后端，不上传数据，打开就能用。</p>
     <div class="home-notes" aria-label="特点">
       <span class="home-note">Web Crypto 安全随机数</span>
       <span class="home-note">不上传任何数据</span>
@@ -148,6 +152,40 @@
           <span>时区 / DST</span><span>5 / 6 字段</span><span>下次执行</span>
         </span>
         <span class="tool-open">打开 Cron 工具
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="tool-card tool-text" href="text/">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h10"/><path d="m17 16 2 2 3-4"/>
+          </svg>
+        </span>
+        <span class="tool-kicker">Text Utilities</span>
+        <h2>文本处理</h2>
+        <p>批量去除空格与空行、替换文本、添加或删除前后缀，并快速调整每行缩进。</p>
+        <span class="tool-tags">
+          <span>空白清理</span><span>查找替换</span><span>前后缀 / 缩进</span>
+        </span>
+        <span class="tool-open">打开文本工具
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="tool-card tool-crypto" href="crypto/">
+        <span class="tool-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>
+          </svg>
+        </span>
+        <span class="tool-kicker">Crypto &amp; Code</span>
+        <h2>编码、加密与压缩</h2>
+        <p>对 UTF-8 文本进行 Base64 编解码，用 AES-GCM 加密或解密文本，或用本地 Terser 压缩 JavaScript 并缩短局部变量名。</p>
+        <span class="tool-tags">
+          <span>Base64</span><span>AES-128 / 256</span><span>JS 压缩</span>
+        </span>
+        <span class="tool-open">打开编码与加密工具
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
         </span>
       </a>
