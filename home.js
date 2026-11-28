@@ -30,28 +30,8 @@
     }
   }
 
-  function currentTheme() {
-    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-  }
-
-  function initTheme() {
-    const saved = storeGet(STORAGE.theme);
-    if (saved === 'light' || saved === 'dark') {
-      document.documentElement.dataset.theme = saved;
-    } else {
-      document.documentElement.dataset.theme =
-        window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-
-    $('themeToggle')?.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      storeSet(STORAGE.theme, next);
-    });
-  }
 
   function init() {
-    initTheme();
 
     const yearEl = $('year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());

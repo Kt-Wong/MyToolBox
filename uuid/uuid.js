@@ -44,7 +44,6 @@
     fmtBraces: $('fmtBraces'),
     fmtUrn: $('fmtUrn'),
     toast: $('toast'),
-    themeToggle: $('themeToggle'),
     githubLink: $('githubLink'),
   };
 
@@ -79,25 +78,6 @@
      主题
      ------------------------------------------------------------ */
 
-  function currentTheme() {
-    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-  }
-
-  function initTheme() {
-    const saved = storeGet(STORAGE.theme);
-    if (saved === 'light' || saved === 'dark') {
-      document.documentElement.dataset.theme = saved;
-    } else {
-      document.documentElement.dataset.theme =
-        window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-
-    els.themeToggle?.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      storeSet(STORAGE.theme, next);
-    });
-  }
 
   let toastTimer = 0;
   function toast(message) {
@@ -445,7 +425,6 @@
   function init() {
     if (!uuidRoot) return;
 
-    initTheme();
     const yearEl = $('year');
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 

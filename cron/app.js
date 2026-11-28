@@ -101,7 +101,6 @@
     refreshBtn: $('refreshBtn'),
     downloadBtn: $('downloadBtn'),
     commandInput: $('commandInput'),
-    themeToggle: $('themeToggle'),
     githubLink: $('githubLink'),
     exprBox: document.querySelector('.expr-box'),
   };
@@ -175,25 +174,6 @@
      主题
      ------------------------------------------------------------ */
 
-  function currentTheme() {
-    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-  }
-
-  function initTheme() {
-    const saved = storeGet(STORAGE.theme);
-    let theme = saved;
-    if (theme !== 'light' && theme !== 'dark') {
-      theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    document.documentElement.dataset.theme = theme;
-
-    els.themeToggle?.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      storeSet(STORAGE.theme, next);
-      els.themeToggle.setAttribute('aria-label', next === 'dark' ? '切换为浅色主题' : '切换为深色主题');
-    });
-  }
 
   /* ------------------------------------------------------------
      字段解析与校验
@@ -1531,7 +1511,6 @@
   }
 
   function init() {
-    initTheme();
     $('year').textContent = String(new Date().getFullYear());
     renderPresets();
     populateTimezones();
