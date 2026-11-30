@@ -84,6 +84,25 @@
     return text.split(/\r\n|\n|\r/).map(transform).join('\n');
   }
 
+  const SMART_WORDS = new Set(('ai api app array async audio auth auto await backend base base64 binary bit body boolean bootstrap box browser build button byte cache callback card chat check cipher class client cloud code color config cookie copy cpu cron crypto css csv dark data database debug decode decrypt default delete deno deploy design dev devops docker document domain download edit element email encode encrypt end error event excel export fail file filter flex font footer form frontend function gemini get git go google grid gpu group hash head header hub hex hide html http https icon id image import index info input ios ip item java json js kafka key kotlin label lambda lan layout light line link linux list llm load local log login mac macos main map mark markdown menu message metadata micro mobile modal mode mongo mongodb mouse mysql name nav net network next nginx node nodejs npm number nuxt object open ops os page panel param parse pass password path pdf php pixel plugin png popup port post postgres ppt preview private promise prompt proxy public python qr query ram random react read redis regex render reset return rom router rsa ruby run rust salt save script sdk search secret select server service session set sha shell show sidebar site size smb socket sort sql sqlite ssh ssl stack start state static stop storage string style submit success svg swift table tag tailwind tcp test text theme thread tls token tool toolbox top touch ttl type udp ui upload url user username uuid ux value var video view vue vuejs vpn wan web webpack widget wifi window windows word write xml yaml yarn zip deep seek claude gpt model models opus sonnet').split(/\s+/));
+
+  function smartParts(word) {
+    const lower = word.toLowerCase();
+    const parts = [];
+    let i = 0;
+    while (i < lower.length) {
+      let matched = '';
+      for (let len = Math.min(16, lower.length - i); len >= 2; len--) {
+        const piece = lower.slice(i, i + len);
+        if (SMART_WORDS.has(piece)) { matched = piece; break; }
+      }
+      if (!matched) return null;
+      parts.push(matched);
+      i += matched.length;
+    }
+    return parts.length > 1 ? parts : null;
+  }
+
   function apply(action) {
     const source = els.source.value;
     if (!source) {
@@ -96,6 +115,15 @@
     switch (action) {
       case 'case': {
         const mode = $('caseMode').value;
+        if (mode === 'smart-upper') {
+          result = source.replace(/[A-Za-z]+(?:['’][A-Za-z]+)*/g, word => {
+            if (/[A-Z]/.test(word)) return word[0].toUpperCase() + word.slice(1);
+            const parts = smartParts(word);
+            if (!parts) return word[0].toUpperCase() + word.slice(1);
+            return parts.map(part => part[0].toUpperCase() + part.slice(1)).join('');
+          });
+          break;
+        }
         const upper = mode === 'upper' || mode === 'initial-upper';
         const convert = letter => upper ? letter.toUpperCase() : letter.toLowerCase();
         if (mode.startsWith('initial-')) {

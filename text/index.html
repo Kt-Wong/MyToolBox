@@ -137,6 +137,7 @@
       <div class="operation-panel" data-panel="case" hidden>
         <label class="field-label" for="caseMode">转换方式</label>
         <select class="select" id="caseMode">
+          <option value="smart-upper" selected>智能首字母（连写拆词）</option>
           <option value="initial-upper">每个单词首字母大写</option>
           <option value="initial-lower">每个单词首字母小写</option>
           <option value="upper">全部大写</option>
@@ -184,6 +185,7 @@
         <li>去除空白可多选组合：逐行去除左侧 / 右侧空白、移除所有空格与制表符，以及删除空行。</li>
         <li>替换是普通文本查找，不使用正则表达式；留空的查找内容不会执行替换。</li>
         <li>前后缀和缩进会应用于每一条非空文本行。</li>
+        <li>「智能首字母」会用内置词库拆开连写的常见英文，例如 deepaicode → DeepAiCode；词库未收录的词会保持整词，只改首字母。</li>
         <li>处理、复制和下载均在当前浏览器完成，不会将文本发送到服务器。</li>
       </ul>
     </article>
