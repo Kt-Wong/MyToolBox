@@ -94,6 +94,17 @@
 
     let result = source;
     switch (action) {
+      case 'case': {
+        const mode = $('caseMode').value;
+        const upper = mode === 'upper' || mode === 'initial-upper';
+        const convert = letter => upper ? letter.toUpperCase() : letter.toLowerCase();
+        if (mode.startsWith('initial-')) {
+          result = source.replace(/[A-Za-z]+(?:['’][A-Za-z]+)*/g, word => convert(word[0]) + word.slice(1));
+        } else {
+          result = source.replace(/[A-Za-z]/g, convert);
+        }
+        break;
+      }
       case 'spaces': {
         const removeLeft = els.spaceLeft.checked;
         const removeRight = els.spaceRight.checked;
@@ -228,6 +239,18 @@
   function init() {
     initTheme();
     $('year').textContent = String(new Date().getFullYear());
+
+    const tabs = document.querySelectorAll('[data-operation]');
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item) => {
+          const active = item === tab;
+          item.classList.toggle('is-active', active);
+          item.setAttribute('aria-pressed', String(active));
+          document.querySelector(`[data-panel="${item.dataset.operation}"]`).hidden = !active;
+        });
+      });
+    });
 
     document.querySelectorAll('[data-action]').forEach((button) => {
       button.addEventListener('click', () => apply(button.dataset.action));

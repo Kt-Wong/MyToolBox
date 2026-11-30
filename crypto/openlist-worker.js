@@ -28,26 +28,26 @@ function suggestName(basename, nameKey, plain) {
 }
 
 async function decrypt({file, password, salt = '', destination, inspectName = false}) {
-  if (!(file instanceof File)) throw new Error('Expected an encrypted file.');
+  if (!(file instanceof File)) throw new Error('请选择加密文件。');
   if (typeof password !== 'string' || !password || typeof salt !== 'string') {
-    throw new Error('Enter a plaintext password and optional plaintext salt.');
+    throw new Error('请输入原始主密码；如原配置设有盐值，请输入原始盐值。');
   }
-  if (password.length > 65536 || salt.length > 65536) throw new Error('Credentials are too long.');
+  if (password.length > 65536 || salt.length > 65536) throw new Error('密码或盐值过长。');
   const streaming = destination !== undefined;
-  if (inspectName && streaming) throw new Error('Name inspection does not take a destination.');
-  if (streaming && typeof destination?.createWritable !== 'function') throw new Error('Expected a destination file handle.');
-  if (!streaming && !inspectName && file.size > maxFileSize) throw new Error('Encrypted file exceeds the 32 MiB limit.');
+  if (inspectName && streaming) throw new Error('无法同时检查文件名和写入文件。');
+  if (streaming && typeof destination?.createWritable !== 'function') throw new Error('保存位置无效。');
+  if (!streaming && !inspectName && file.size > maxFileSize) throw new Error('密文超过 32 MiB，请改用大文件模式。');
   const header = new Uint8Array(await file.slice(0, headerSize).arrayBuffer());
   if (header.length !== headerSize || !magic.every((b, i) => header[i] === b)) {
-    throw new Error('Invalid OpenList Crypt file header.');
+    throw new Error('不是有效的 OpenList Crypt 加密文件。');
   }
   // A header alone represents an empty file; there is no tag to verify credentials.
   if (file.size === headerSize) {
-    if (streaming || inspectName) throw new Error('Cannot authenticate a header-only file.');
+    if (streaming || inspectName) throw new Error('空文件没有可验证的数据块，无法确认密码。');
     return {blob: new Blob([]), suggestedName: 'decrypted.bin'};
   }
   const tail = (file.size - headerSize) % blockSize;
-  if (tail && tail <= 16) throw new Error('Incomplete encrypted block.');
+  if (tail && tail <= 16) throw new Error('加密文件最后一块不完整，可能已损坏。');
 
   const nonce = header.subarray(8);
   const encoder = new TextEncoder();
@@ -71,7 +71,7 @@ async function decrypt({file, password, salt = '', destination, inspectName = fa
     for (let pos = headerSize; pos < file.size; pos += blockSize) {
       const box = new Uint8Array(await file.slice(pos, pos + blockSize).arrayBuffer());
       const plain = self.nacl.secretbox.open(box, nonce, key.subarray(0, 32));
-      if (!plain) throw new Error('Authentication failed: incorrect credentials or damaged file.');
+      if (!plain) throw new Error('验证失败：密码或盐值不正确，或文件已损坏。');
       try {
         if (!streaming && pos === headerSize) {
           suggestedName = suggestName(file.name, key.subarray(32, 64), plain);
@@ -112,12 +112,12 @@ async function decrypt({file, password, salt = '', destination, inspectName = fa
 }
 
 self.onmessage = async ({data}) => {
-  if (busy) return self.postMessage({error: 'Worker is busy.'});
+  if (busy) return self.postMessage({error: '正在处理另一个文件，请稍候。'});
   busy = true;
   try {
     self.postMessage(await decrypt(data || {}));
   } catch (err) {
-    self.postMessage({error: err.message || 'Unable to decrypt file.'});
+    self.postMessage({error: err.message || '文件解密失败。'});
   } finally {
     busy = false;
   }

@@ -72,70 +72,78 @@
       <div class="workspace-head">
         <div>
           <h2>选择处理方式</h2>
-          <p>每项操作都以左侧原文为输入；想继续处理结果时，点击「结果上移」。</p>
+          <p>先选择处理方式，再以左侧原文为输入；想继续处理结果时，点击「结果上移」。</p>
         </div>
         <span class="local-badge"><span aria-hidden="true"></span> 仅在本机处理</span>
       </div>
 
-      <div class="operation-grid">
-        <section class="operation-card" aria-labelledby="spaceTitle">
-          <h3 id="spaceTitle"><span class="operation-number">01</span> 去除空白</h3>
-          <div class="space-options" role="group" aria-label="可多选去除方式">
-            <label class="check-option"><input id="spaceLeft" type="checkbox"><span>每行左侧空白</span></label>
-            <label class="check-option"><input id="spaceRight" type="checkbox"><span>每行右侧空白</span></label>
-            <label class="check-option"><input id="spaceAll" type="checkbox"><span>移除所有空格</span></label>
-            <label class="check-option"><input id="spaceBlank" type="checkbox"><span>移除空行</span></label>
-          </div>
-          <button class="btn btn-primary" type="button" data-action="spaces">应用已选项</button>
-        </section>
-
-        <section class="operation-card" aria-labelledby="replaceTitle">
-          <h3 id="replaceTitle"><span class="operation-number">02</span> 替换字符</h3>
-          <div class="field-pair">
-            <label class="field-label" for="findText">查找内容</label>
-            <label class="field-label" for="replaceText">替换为</label>
-            <input class="text-input" id="findText" type="text" autocomplete="off" placeholder="要查找的文本">
-            <input class="text-input" id="replaceText" type="text" autocomplete="off" placeholder="替换后的文本">
-          </div>
-          <button class="btn btn-primary" type="button" data-action="replace">应用替换</button>
-        </section>
-
-        <section class="operation-card" aria-labelledby="affixTitle">
-          <h3 id="affixTitle"><span class="operation-number">03</span> 前缀与后缀</h3>
-          <div class="field-pair">
-            <label class="field-label" for="prefixText">前缀</label>
-            <label class="field-label" for="suffixText">后缀</label>
-            <input class="text-input" id="prefixText" type="text" autocomplete="off" placeholder="每行开头添加 / 删除">
-            <input class="text-input" id="suffixText" type="text" autocomplete="off" placeholder="每行结尾添加 / 删除">
-          </div>
-          <div class="operation-row operation-actions">
-            <button class="btn btn-primary" type="button" data-action="add-affix">添加前后缀</button>
-            <button class="btn btn-primary" type="button" data-action="remove-affix">删除前后缀</button>
-          </div>
-        </section>
-
-        <section class="operation-card" aria-labelledby="indentTitle">
-          <h3 id="indentTitle"><span class="operation-number">04</span> 调整缩进</h3>
-          <div class="indent-settings">
-            <label class="field-label" for="indentMode">缩进字符</label>
-            <select class="select" id="indentMode">
-              <option value="spaces">空格</option>
-              <option value="tab">制表符（Tab）</option>
-            </select>
-            <label class="field-label" for="indentSize">空格数</label>
-            <select class="select" id="indentSize">
-              <option value="2">2 个</option>
-              <option value="4" selected>4 个</option>
-              <option value="8">8 个</option>
-            </select>
-          </div>
-          <div class="operation-row operation-actions">
-            <button class="btn btn-primary" type="button" data-action="indent">增加缩进</button>
-            <button class="btn btn-primary" type="button" data-action="unindent">减少缩进</button>
-          </div>
-        </section>
+      <div class="segmented operations" role="group" aria-label="文本处理方式">
+        <button type="button" data-operation="spaces" aria-pressed="true" class="is-active">去除空白</button>
+        <button type="button" data-operation="replace" aria-pressed="false">替换字符</button>
+        <button type="button" data-operation="affix" aria-pressed="false">前缀与后缀</button>
+        <button type="button" data-operation="indent" aria-pressed="false">调整缩进</button>
+        <button type="button" data-operation="case" aria-pressed="false">英文大小写</button>
       </div>
-
+      <div class="operation-panel" data-panel="spaces">
+        <p class="operation-hint">可多选组合，应用时会按顺序处理。</p>
+        <div class="space-options" role="group" aria-label="可多选去除方式">
+          <label class="check-option"><input id="spaceLeft" type="checkbox"><span>每行左侧空白</span></label>
+          <label class="check-option"><input id="spaceRight" type="checkbox"><span>每行右侧空白</span></label>
+          <label class="check-option"><input id="spaceAll" type="checkbox"><span>移除所有空格</span></label>
+          <label class="check-option"><input id="spaceBlank" type="checkbox"><span>移除空行</span></label>
+        </div>
+        <div class="operation-actions"><button class="btn btn-primary" type="button" data-action="spaces">应用已选项</button></div>
+      </div>
+      <div class="operation-panel" data-panel="replace" hidden>
+        <div class="field-pair">
+          <label class="field-label" for="findText">查找内容</label>
+          <label class="field-label" for="replaceText">替换为</label>
+          <input class="text-input" id="findText" type="text" autocomplete="off" placeholder="要查找的文本">
+          <input class="text-input" id="replaceText" type="text" autocomplete="off" placeholder="替换后的文本">
+        </div>
+        <div class="operation-actions"><button class="btn btn-primary" type="button" data-action="replace">应用替换</button></div>
+      </div>
+      <div class="operation-panel" data-panel="affix" hidden>
+        <div class="field-pair">
+          <label class="field-label" for="prefixText">前缀</label>
+          <label class="field-label" for="suffixText">后缀</label>
+          <input class="text-input" id="prefixText" type="text" autocomplete="off" placeholder="每行开头添加 / 删除">
+          <input class="text-input" id="suffixText" type="text" autocomplete="off" placeholder="每行结尾添加 / 删除">
+        </div>
+        <div class="operation-actions">
+          <button class="btn btn-primary" type="button" data-action="add-affix">添加前后缀</button>
+          <button class="btn btn-primary" type="button" data-action="remove-affix">删除前后缀</button>
+        </div>
+      </div>
+      <div class="operation-panel" data-panel="indent" hidden>
+        <div class="indent-settings">
+          <label class="field-label" for="indentMode">缩进字符</label>
+          <select class="select" id="indentMode">
+            <option value="spaces">空格</option>
+            <option value="tab">制表符（Tab）</option>
+          </select>
+          <label class="field-label" for="indentSize">空格数</label>
+          <select class="select" id="indentSize">
+            <option value="2">2 个</option>
+            <option value="4" selected>4 个</option>
+            <option value="8">8 个</option>
+          </select>
+        </div>
+        <div class="operation-actions">
+          <button class="btn btn-primary" type="button" data-action="indent">增加缩进</button>
+          <button class="btn btn-primary" type="button" data-action="unindent">减少缩进</button>
+        </div>
+      </div>
+      <div class="operation-panel" data-panel="case" hidden>
+        <label class="field-label" for="caseMode">转换方式</label>
+        <select class="select" id="caseMode">
+          <option value="initial-upper">每个单词首字母大写</option>
+          <option value="initial-lower">每个单词首字母小写</option>
+          <option value="upper">全部大写</option>
+          <option value="lower">全部小写</option>
+        </select>
+        <div class="operation-actions"><button class="btn btn-primary" type="button" data-action="case">转换大小写</button></div>
+      </div>
       <div class="text-panels">
         <section class="text-pane" aria-labelledby="sourceTitle">
           <div class="pane-heading">
@@ -171,7 +179,7 @@
   <section class="wrap article-wrap">
     <article class="card article" id="guide">
       <h2>使用说明</h2>
-      <p>选择一种操作并点击「应用」，处理结果会显示在右侧。若要连续执行多种操作，先点「结果上移」把当前结果放回原文，再应用下一步。</p>
+      <p>先选择处理方式，再点击该面板里的操作按钮，处理结果会显示在右侧。若要连续执行多种操作，先点「结果上移」把当前结果放回原文，再选择下一步。</p>
       <ul class="prose-list">
         <li>去除空白可多选组合：逐行去除左侧 / 右侧空白、移除所有空格与制表符，以及删除空行。</li>
         <li>替换是普通文本查找，不使用正则表达式；留空的查找内容不会执行替换。</li>

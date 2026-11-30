@@ -440,7 +440,6 @@
 
   function saveSettings() {
     storeSet(STORAGE.settings, JSON.stringify({
-      length: state.length,
       sets: state.sets,
       excludeAmbiguous: state.excludeAmbiguous,
     }));
@@ -454,9 +453,6 @@
       const saved = JSON.parse(raw);
       if (!saved || typeof saved !== 'object') return;
 
-      if (Number.isFinite(saved.length)) {
-        state.length = clamp(Math.round(saved.length), MIN_LENGTH, MAX_LENGTH);
-      }
       if (saved.sets && typeof saved.sets === 'object') {
         const next = { ...DEFAULTS.sets };
         Object.keys(next).forEach((key) => {
