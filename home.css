@@ -67,7 +67,7 @@
 
 .tools-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -211,12 +211,6 @@
   --card-border: rgba(157, 23, 77, 0.25);
 }
 
-.tool-ios-preview {
-  --card-accent: #5856d6;
-  --card-soft: rgba(88, 86, 214, 0.08);
-  --card-border: rgba(88, 86, 214, 0.25);
-}
-
 html[data-theme="dark"] .tool-crypto {
   --card-accent: #f9a8d4;
   --card-soft: rgba(244, 114, 182, .13);
@@ -245,12 +239,6 @@ html[data-theme="dark"] .tool-text {
   --card-accent: #7dd3fc;
   --card-soft: rgba(56, 189, 248, .13);
   --card-border: rgba(56, 189, 248, .34);
-}
-
-html[data-theme="dark"] .tool-ios-preview {
-  --card-accent: #a7a5ff;
-  --card-soft: rgba(167, 165, 255, .13);
-  --card-border: rgba(167, 165, 255, .34);
 }
 
 @media (max-width: 1000px) {

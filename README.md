@@ -1,6 +1,6 @@
 # Toolbox · 在线开发工具箱
 
-六个纯静态、免登录、可离线使用的开发小工具。主页负责选择工具，每个工具都是独立页面。
+五个纯静态、免登录、可离线使用的开发小工具。主页负责选择工具，每个工具都是独立页面。
 
 - **主页**：`/`
 - **密码生成器**：`/password/`
@@ -8,7 +8,6 @@
 - **Cron 表达式生成器**：`/cron/`
 - **文本处理**：`/text/`
 - **编码、加密与压缩**：`/crypto/`
-- **iOS 视图预览**：`/ios-preview-demo/`
 
 没有框架、没有构建步骤、没有后端，也不需要 `npm install`，上传到 GitHub Pages 即可使用。
 
@@ -16,7 +15,7 @@
 
 ## 主页
 
-主页列出六个工具卡片，并显示每个工具的能力标签。顶部和每个工具页的「全部工具」都会回到这里。
+主页列出五个工具卡片，并显示每个工具的能力标签。顶部和每个工具页的「全部工具」都会回到这里。
 
 旧的 hash 链接会自动跳转：
 
@@ -96,21 +95,13 @@
 - **RSA-OAEP 公私钥加解密**：可生成 3072 位密钥对，或用现有 PEM 公钥加密、私钥解密。私钥只留在页面内存，不会保存或上传。
 - **OpenList Crypt 文件解密**：支持单文件、大文件分块写入和整目录批量解密，使用原始主密码与盐值。
 
-## iOS 视图预览 (`/ios-preview-demo/`)
-
-在桌面浏览器中预览 iOS 手机视口和浅色 / 深色主题，页面完全本地运行，适合检查安全区域、卡片和底部导航的适配效果。
-
-- 模拟 393 × 852 的 iOS 手机外框
-- 悬浮工具条切换手机视图和主题
-- 不依赖构建工具或外部资源
-
 ## 共同说明
 
 - 随机数来自 `crypto.getRandomValues`，密码使用拒绝采样避免取模偏差。
 - 页面没有后端接口，生成过程不联网。
 - 密码、UUID 和 Cron 表达式都不会写入 `localStorage`；只有字符 / 格式设置会保存。
 - UUID 是标识符，不是密码或密钥；需要保存敏感信息时请使用密码管理器和两步验证。
-- 五个主工具共用 `cronstudio.theme` 主题设置。iOS 视图预览页的主题切换只作用于该页面。
+- 五个主工具共用 `cronstudio.theme` 主题设置。
 
 ## 本地运行
 
@@ -128,7 +119,6 @@ python -m http.server 8123
 - Cron：`http://127.0.0.1:8123/cron/`
 - 文本处理：`http://127.0.0.1:8123/text/`
 - 编码、加密与压缩：`http://127.0.0.1:8123/crypto/`
-- iOS 视图预览：`http://127.0.0.1:8123/ios-preview-demo/`
 
 ## 部署到 GitHub Pages
 
@@ -156,7 +146,6 @@ python -m http.server 8123
    - Cron：`https://<你的用户名>.github.io/<仓库名>/cron/`
    - 文本处理：`https://<你的用户名>.github.io/<仓库名>/text/`
    - 编码、加密与压缩：`https://<你的用户名>.github.io/<仓库名>/crypto/`
-   - iOS 视图预览：`https://<你的用户名>.github.io/<仓库名>/ios-preview-demo/`
 
 > 所有工具页都依赖根目录的 `styles.css`，请保持上面的目录结构。
 
@@ -229,11 +218,6 @@ const GITHUB_URL = 'https://github.com/<你的用户名>/<仓库名>';
 │   ├── text.css
 │   └── text.js
 ├── crypto/                  # Base64、AES-GCM 与本地 Terser 工具
-├── ios-preview-demo/        # 桌面浏览器 iOS 视图与主题预览
-│   ├── index.html
-│   ├── style.css
-│   ├── ios-preview.css
-│   └── ios-preview.js
 ├── .nojekyll
 ├── README.md
 └── LICENSE
