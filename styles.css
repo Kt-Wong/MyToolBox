@@ -1216,12 +1216,28 @@ html[data-theme="dark"] .icon-btn .icon-moon { display: none; }
 
 /* iOS 移动端专属交互与视觉重写 (<= 768px) */
 @media (max-width: 768px) {
-  .wrap { padding: 0 16px; }
+  :root {
+    --ios-horizontal-padding: max(16px, env(safe-area-inset-left, 0px));
+  }
+
+  body {
+    min-height: 100svh;
+    background: var(--bg);
+    overscroll-behavior-y: none;
+  }
+
+  .wrap {
+    padding-left: var(--ios-horizontal-padding);
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
 
   /* iOS 44pt 导航栏 + 毛玻璃底线 */
   .header-inner { height: 52px; }
-  .brand-mark { width: 32px; height: 32px; border-radius: 9px; box-shadow: none; }
-  .brand-text strong { font-size: 16px; font-weight: 600; letter-spacing: -.015em; }
+  .brand { gap: 10px; min-height: 44px; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 12px; box-shadow: none; }
+  .brand-mark svg { width: 22px; height: 22px; }
+  .brand-text strong { font-size: 17px; font-weight: 600; letter-spacing: -.015em; }
+  .brand-text em { font-size: 12px; margin-top: 2px; }
   .nav-link { display: none; }
   .nav-link.cross-link {
     display: inline-flex;
@@ -1239,13 +1255,15 @@ html[data-theme="dark"] .icon-btn .icon-moon { display: none; }
   .icon-btn { width: 38px; height: 38px; border-radius: 999px; }
 
   /* iOS Large Title 大标题气质 */
-  .hero { padding: 24px 0 16px; }
-  .hero h1 { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
-  .eyebrow { border-radius: 999px; padding: 5px 12px; border: 0; background: var(--surface); }
+  .hero { padding: 32px 0 20px; }
+  .hero h1 { font-size: clamp(2rem, 8vw, 2.25rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.14; }
+  .lede { margin-top: 10px; font-size: 17px; line-height: 1.55; }
+  .eyebrow { border-radius: 999px; padding: 6px 13px; border: 0; background: var(--surface); font-size: 13px; box-shadow: 0 1px 3px rgba(0, 0, 0, .04); }
 
   /* iOS 分组卡片（无硬边框，柔和连续圆角） */
   .card {
     border: 0;
+    border-radius: 16px;
     box-shadow: var(--shadow);
   }
   .panel { padding: 16px; }

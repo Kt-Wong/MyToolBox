@@ -209,15 +209,12 @@
   --card-accent: #9d174d;
   --card-soft: rgba(157, 23, 77, 0.08);
   --card-border: rgba(157, 23, 77, 0.25);
-<<<<<<< HEAD
-=======
 }
 
 .tool-ios-preview {
   --card-accent: #5856d6;
   --card-soft: rgba(88, 86, 214, 0.08);
   --card-border: rgba(88, 86, 214, 0.25);
->>>>>>> c16ad3eea1558c9a6a761534aa7fad2feafd334c
 }
 
 html[data-theme="dark"] .tool-crypto {
@@ -286,7 +283,12 @@ html[data-theme="dark"] .tool-ios-preview {
     padding: 16px 18px;
     box-shadow: var(--shadow);
   }
-  .tool-card::before { display: none; }
+  .tool-card::before {
+    display: block;
+    height: 4px;
+    border-radius: 16px 16px 0 0;
+    opacity: 1;
+  }
   .tool-card:hover { transform: none; background: var(--surface); }
   .tool-card:active {
     transform: scale(0.985);
@@ -299,9 +301,12 @@ html[data-theme="dark"] .tool-ios-preview {
     border: 0;
     border-radius: 11px;
   }
-  .tool-card h2 { font-size: 18px; font-weight: 600; }
-  .tool-tags span { border: 0; border-radius: 999px; padding: 3px 9px; }
-  .tool-open { font-size: 14px; }
+  .tool-kicker { margin-top: 4px; font-size: 11px; letter-spacing: .14em; }
+  .tool-card h2 { font-size: 22px; font-weight: 650; letter-spacing: -.02em; }
+  .tool-card p { font-size: 16px; line-height: 1.6; }
+  .tool-tags { gap: 6px; margin-top: 6px; }
+  .tool-tags span { border: 0; border-radius: 999px; padding: 5px 10px; font-size: 12px; background: var(--surface-2); }
+  .tool-open { margin-top: 10px; font-size: 16px; font-weight: 600; }
 }
 
 @media (max-width: 520px) {
