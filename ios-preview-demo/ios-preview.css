@@ -1,0 +1,61 @@
+/* 悬浮工具条样式 */
+#ios-preview-toolbar {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+  display: flex;
+  gap: 8px;
+  background: rgba(30, 30, 30, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 8px 12px;
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+}
+
+#ios-preview-toolbar button {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#ios-preview-toolbar button:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+#ios-preview-toolbar button.active {
+  background: #0a84ff;
+  font-weight: 600;
+}
+
+/* 模拟 iOS 视口容器效果 */
+body.ios-preview-mode {
+  max-width: 393px !important;
+  min-height: 852px !important;
+  margin: 24px auto !important;
+  border-radius: 44px;
+  border: 10px solid #1c1c1e;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  overflow-x: hidden;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* 约束 fixed 底部导航栏在模拟 iOS 视口内居中对齐 */
+body.ios-preview-mode .bottom-bar {
+  max-width: 373px;
+  left: 50%;
+  right: auto;
+  width: 100%;
+  transform: translateX(-50%);
+  bottom: 34px;
+  border-bottom-left-radius: 34px;
+  border-bottom-right-radius: 34px;
+}

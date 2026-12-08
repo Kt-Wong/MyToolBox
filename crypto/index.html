@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>编码与加密 · Crypto Studio</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath d='M22 24h20M22 32h20M22 40h12' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../styles.css">
@@ -13,6 +13,17 @@
 <script defer src="rsa.js"></script>
 <script defer src="openlist-folder.js"></script>
 <script defer src="app.js"></script>
+<script>
+  (function () {
+    try {
+      var theme = localStorage.getItem('cronstudio.theme');
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    } catch (e) { /* ignore */ }
+  })();
+</script>
 </head>
 <body>
 <header class="site-header"><div class="wrap header-inner">

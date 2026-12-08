@@ -222,3 +222,44 @@ html[data-theme="dark"] .brand-mark {
   .pane-buttons { align-self: flex-end; width: auto; }
   .pane-buttons .btn { flex: none; }
 }
+
+/* ---------------- 桌面 Win11 / 移动 iOS 双端细节对齐 ---------------- */
+.operation-panel, .text-area {
+  border-radius: var(--radius-sm);
+}
+.check-option {
+  border-radius: var(--radius-xs);
+}
+@media (max-width: 768px) {
+  .text-hero { padding-top: 24px; }
+  .text-workspace .panel { padding: 16px; }
+  .operation-panel {
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface-2);
+  }
+  .check-option {
+    min-height: 40px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--surface);
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .text-area {
+    min-height: 210px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface-2);
+    font-size: 15px;
+  }
+  .text-panels { grid-template-columns: 1fr; }
+  .workspace-head { flex-direction: column; }
+  .pane-buttons .btn,
+  .pane-buttons #copyBtn,
+  .pane-buttons #downloadBtn {
+    min-height: 38px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+}
