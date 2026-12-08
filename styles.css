@@ -1217,7 +1217,7 @@ html[data-theme="dark"] .icon-btn .icon-moon { display: none; }
 /* iOS 移动端专属交互与视觉重写 (<= 768px) */
 @media (max-width: 768px) {
   :root {
-    --ios-horizontal-padding: max(16px, env(safe-area-inset-left, 0px));
+    --ios-page-gutter: 24px;
   }
 
   body {
@@ -1227,8 +1227,8 @@ html[data-theme="dark"] .icon-btn .icon-moon { display: none; }
   }
 
   .wrap {
-    padding-left: var(--ios-horizontal-padding);
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-left: calc(var(--ios-page-gutter) + env(safe-area-inset-left, 0px));
+    padding-right: calc(var(--ios-page-gutter) + env(safe-area-inset-right, 0px));
   }
 
   /* iOS 44pt 导航栏 + 毛玻璃底线 */
@@ -1255,7 +1255,7 @@ html[data-theme="dark"] .icon-btn .icon-moon { display: none; }
   .icon-btn { width: 38px; height: 38px; border-radius: 999px; }
 
   /* iOS Large Title 大标题气质 */
-  .hero { padding: 32px 0 20px; }
+  .hero { padding-top: 32px; padding-bottom: 20px; }
   .hero h1 { font-size: clamp(2rem, 8vw, 2.25rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.14; }
   .lede { margin-top: 10px; font-size: 17px; line-height: 1.55; }
   .eyebrow { border-radius: 999px; padding: 6px 13px; border: 0; background: var(--surface); font-size: 13px; box-shadow: 0 1px 3px rgba(0, 0, 0, .04); }
