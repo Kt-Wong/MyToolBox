@@ -14,3 +14,20 @@
 .studio button:disabled { opacity: .5; cursor: default; }
 #message { font-size: 13px; color: var(--muted); }
 #message.error { color: var(--danger); }
+
+/* ---------------- 桌面 Win11 / 移动 iOS 双端细节对齐 ---------------- */
+@media (max-width: 768px) {
+  .studio { padding-top: 20px; padding-bottom: 28px; }
+  .studio h1 { font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+  .modes {
+    display: flex;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+  .modes button { flex: 0 0 auto; white-space: nowrap; }
+  #settings { flex-direction: column; align-items: stretch; }
+  .actions { justify-content: stretch; }
+  .actions .btn { flex: 1 1 0; }
+}
